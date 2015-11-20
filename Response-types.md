@@ -1,5 +1,43 @@
 The `ApiResponseV2` response type is the standard response payload for most APIs.
 
+    /// <summary>
+    /// Wraps the response based on our documented API.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    public class ApiResponseV2<T>
+    {
+        /// <summary>
+        /// The payload being returned to the requestor.
+        /// </summary>
+        public IEnumerable<T> Data { get; set; }
+
+        /// <summary>
+        /// Used in paginated requests to indicate the number of records available. This feature is not enabled for all calls,
+        /// so please contact developer support for more information.
+        /// </summary>
+        public int? Total { get; set; }
+
+        /// <summary>
+        /// Allows shorthand construction of the wrapper.
+        /// </summary>
+        /// <param name="data"></param>
+        public ApiResponseV2(T data)
+        {
+            Data = new[] { data };
+            Total = 1;
+        }
+
+        /// <summary>
+        /// Allows shorthand for IEnumerable types
+        /// </summary>
+        /// <param name="data"></param>
+        public ApiResponseV2(IEnumerable<T> data)
+        {
+            Data = data;
+            Total = data.Count();
+        }
+    }
+
 ### JSON payload
 
     {
