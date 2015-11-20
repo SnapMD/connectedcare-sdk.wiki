@@ -3,7 +3,7 @@ The `ApiResponseV2` response type is the standard response payload for most APIs
 ### JSON payload
 
     {
-        "data": [ // Example resource
+      "data": [ // Example resource
         {
           "$id": "2",
           "patientId": 1,
